@@ -1,0 +1,16 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Local sentence banks and personal data — never commit these.
+# (Your imported bank lives in the browser's localStorage; keep any
+#  private CSV/JSON exports outside this repository.)
+private/
+*.local.csv
+*.local.json
+
+# Tooling
+node_modules/

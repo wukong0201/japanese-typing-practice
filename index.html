@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日语打字练习 · Japanese Typing Practice</title>
+<meta name="description" content="离线可用的日语打字练习：罗马字 / 日文输入法双模式、假名注音、中文释义、可导入自己的句库。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="page">
+  <header>
+    <h1>日语打字练习</h1>
+    <p class="subtitle">Japanese Typing Practice · 罗马字 / 日文输入法双模式 · 可导入自己的句库</p>
+    <div class="switches">
+      <div class="switch-group" role="group" aria-label="模式">
+        <button type="button" data-mode="typing">打字</button>
+        <button type="button" data-mode="reading">阅读</button>
+      </div>
+      <div class="switch-group keyboard-group" role="group" aria-label="键盘">
+        <button type="button" data-keyboard="romaji">英文键盘</button>
+        <button type="button" data-keyboard="ime">日文键盘</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="toolbar">
+    <label>分类
+      <select id="categorySelect" aria-label="分类"></select>
+    </label>
+    <button type="button" id="markedOnlyBtn">只看「记」</button>
+    <button type="button" id="randomBtn">随机一句</button>
+    <span id="countLabel" class="count"></span>
+  </section>
+
+  <section class="card">
+    <div class="card-top">
+      <div id="navSquares" class="nav-squares" aria-label="句子导航"></div>
+      <button type="button" id="markBtn" class="mark-btn" title="标记这句，之后可只练标记句（快捷键 M）">记</button>
+    </div>
+
+    <div id="sentence" class="sentence" lang="ja"></div>
+    <p id="translation" class="translation"></p>
+
+    <div id="typingControls">
+      <div class="progress-row">
+        <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        <span id="progressText">本句 0%</span>
+        <span id="errorCount">错误 0 次</span>
+      </div>
+      <input id="input" type="text" autocomplete="off" autocapitalize="off"
+             autocorrect="off" spellcheck="false" aria-label="打字输入">
+      <p id="status" class="status" aria-live="polite"></p>
+      <p id="errorLog" class="error-log"></p>
+      <p id="recordLine" class="record"></p>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" id="prevBtn">上一句</button>
+      <button type="button" id="nextBtn" class="primary">下一句</button>
+    </div>
+  </section>
+
+  <section class="below">
+    <p id="ruleHints" class="rules">
+      规则：ん → nn · っ → 双写辅音 · を → wo · 。 → .
+      <span class="rules-sub">（は 作助词读 wa、へ 作助词读 e，两种拼法都算对）</span>
+    </p>
+    <div class="toggle-row">
+      <button type="button" data-toggle="hideFurigana">隐藏注音</button>
+      <button type="button" data-toggle="hideRomaji">隐藏罗马字</button>
+      <button type="button" data-toggle="hideKatakana">隐藏片假名读音</button>
+      <button type="button" id="restartBtn" class="typing-only">重来</button>
+      <span class="divider" aria-hidden="true"></span>
+      <button type="button" id="importBtn">导入句库</button>
+    </div>
+    <p id="statsLine" class="stats"></p>
+    <p class="privacy">所有数据（「记」标记、练习记录、导入的句库）只保存在你浏览器的 localStorage 里，不上传任何服务器。</p>
+  </section>
+</main>
+
+<dialog id="importDialog">
+  <h2>导入句库（CSV / JSON）</h2>
+  <p>选择文件，或把内容粘贴到下面。格式见 README；仓库里的
+     <code>sample-sentences.csv</code> / <code>sample-sentences.json</code>
+     是可直接导入的示例（各含 6 句）。重复句子会自动跳过。</p>
+  <p><input type="file" id="importFile" accept=".csv,.json,.txt,text/csv,application/json"></p>
+  <textarea id="importText" rows="10" spellcheck="false"
+    placeholder="category,text,reading,translation,words&#10;日常,今日はいい天気です。,きょうはいいてんきです。,今天天气很好。,今日:きょう|は|いい|天気:てんき|です|。"></textarea>
+  <p id="importResult" class="import-result" aria-live="polite"></p>
+  <div class="dialog-actions">
+    <button type="button" id="resetImportedBtn">清除导入句库</button>
+    <span class="spacer"></span>
+    <button type="button" id="importCloseBtn">关闭</button>
+    <button type="button" id="importConfirmBtn" class="primary">导入</button>
+  </div>
+</dialog>
+
+<script src="data/sample-sentences.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
